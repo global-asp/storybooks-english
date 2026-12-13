@@ -12,7 +12,7 @@
 	<link rel="shortcut icon" href="/favicon.ico?v=4">
 	<meta name="msapplication-TileColor" content="#00aba9">
 	<meta name="theme-color" content="#ffffff">
-	<title>Livyuto ruvoko lyaMuneghedighushi - Multilingual English Storybooks</title>
+	<title>Livyuto ruvoko IyaMuneghedighushi - Multilingual English Storybooks</title>
 	<meta name="description" content="Storybooks for Learners of English is designed specifically for teachers, parents, and community members. It makes 40 stories from the African Storybook available with text and audio in English as well as a wide variety of languages spoken around the world.
 ">
 	<link rel="stylesheet" href="/css/spectre.min.css">
@@ -88,12 +88,13 @@
 <div class="columns" id="text01">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/01.jpg"></div>
 	<div class=" column col-7 col-lg-12 col-md-12 col-sm-12">
-		<h1><span class="def">Livyuto ruvoko lyaMuneghedighushi</span>
+		<h1><span class="def">Livyuto ruvoko IyaMuneghedighushi</span>
 			<span class="l1">The Honeyguide's revenge</span>
 		</h1>
 		<div class="btn-group cover-buttons">
 			<a href="#text02" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-			<button class="btn btn-lg disabled" id="playbutton01" onclick="playpause('01')" title="Play/pause"><i class="icon-volume-up"></i></button>
+			<button class="btn btn-lg" id="playbutton01" onclick="playpause('01')" title="Play/pause"><i class="icon-volume-up"></i></button>
+			<audio id="audio01" onended="resetbutton('01')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/01.mp3"></audio>
 			<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
 		</div>
 		<h3><span class="tooltip tooltip-right" data-tooltip="Written by"><img class="cover-icon cover-icon-text" src="/css/pencil.svg" alt="Written by"></span> Zulu folktale</h3>
@@ -101,8 +102,9 @@
 		<h3><span class="tooltip tooltip-right" data-tooltip="Translated by"><img class="cover-icon cover-icon-text" src="/css/global.svg" alt="Translated by"></span> Peter Linyando Likoro</h3>
 		<h3><span class="tooltip tooltip-right" data-tooltip="Language"><img class="cover-icon cover-icon-text" src="/css/language.svg" alt="Language"></span> <a href="/stories/diu">Rumanyo</a></h3>
 		<h3><span class="tooltip tooltip-right" data-tooltip="Level"><img class="cover-icon cover-icon-text" src="/css/level.svg" alt="Level"></span> <a href="/stories/diu/level4">Level 4</a></h3>
-		<h3><span class="tooltip tooltip-right" data-tooltip="Narrate story"><img class="cover-icon cover-icon-text" src="/css/speaker.svg" alt="Narrate full story"></span> <span class="cover_msg">The audio for this story is currently not available.</span></h3>
-
+		<h3><span class="tooltip tooltip-right" data-tooltip="Narrate story"><img class="cover-icon cover-icon-audio" src="/css/speaker.svg" alt="Narrate full story"></span> <audio id="audioplayer" controls><source src="https://globalstorybooks.net/media/audio/diu/0072/diu-0072_honeyguide.mp3" type="audio/mpeg"></audio></h3>
+		<h3><span class="tooltip tooltip-right" data-tooltip="Reading speed"><img class="cover-icon cover-icon-text" src="/css/speedometer.svg" alt="Reading speed" style="cursor:pointer" onclick="normalspeed()"></span> <span id="slider_tooltip" class="tooltip" data-tooltip="Reading speed: 1×"><input type="range" min="0.5" max="1.5" value="1" step="0.05" id="audio_slider" class="slider" oninput="adjustslider()"></span></h3>
+		<h3><span class="tooltip tooltip-right" data-tooltip="Autoplay story (beta - desktop only)"><img id="autoplay_icon" class="cover-icon cover-icon-text" src="/css/play.svg" alt="Autoplay story" style="cursor:pointer" onclick="autoplay()"></span></h3>
 	</div>
 </div>
 <div class="modal" id="modal-pdf">
@@ -149,7 +151,7 @@
         <div id="text02" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/02.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Oshino shitimwitira shaNgede, mushani waghushi, ntani mukafumughona wamakurulya va ta Gingle. Liyuva limwe opo ayendire Gingle aka shane a yuvu Ngede ana ku mu yito. Gingle ava vareka kukugwemena pakughaya ushi. A yimana ategherere nawa, kupupwida dogoro a mono shidira pamutavi pamutwe wendi. “Chitik-chitik-chitik,” shina kutjopitira shidira, omo shina kuteremba-teremba kuta shitondo yenda shitondo.”Chitik-chitik-chitik,” a shi yita, kuminanga kadidi mposhi Gingle a kwame.
+	Oshino shitimwitira shaNgede, mushani waghushi, ntani mukafumughona wamakurulya va ta Gingile. Liyuva limwe opo ayendire Gingile aka shane a yuvu Ngede ana ku mu yito. Gingile ava vareka kukugwemena pakughaya ushi. A yimana ategherere nawa, kupupwida dogoro a mono shidira pamutavi pamutwe wendi. “Chitik-chitik-chitik,” shina kutjopitira shidira, omo shina kuteremba-teremba kuta shitondo yenda shitondo. “Chitik-chitik-chitik,” a shi yita, kuminanga kadidi mposhi Gingile a kwame.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -166,7 +168,8 @@ One day while Gingile was out hunting he heard the call of Ngede. Gingile’s mo
 	<div class="btn-group switcher-group">
 		<a href="#text01" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text03" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton02" onclick="playpause('02')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio02" onended="resetbutton('02')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/02.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton02" onclick="playpause('02')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -179,7 +182,7 @@ One day while Gingile was out hunting he heard the call of Ngede. Gingile’s mo
 <div id="text03" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/03.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Muruku rwaukahe waviri, ava katika mughukuyu waunene. Ngede ayimana munda yadimutavi. Nko shungiri pamutavi umwe nko kungumukira Gingle naku mu tantera ashi, “Odino pano! Yiya ngoli! Vinka una kudighamena weyo?” Gingle kapi adi monine mpuka uye munda yashitondo, ene ngoli a huguvalire Ngede.
+	Muruku rwaukahe waviri, ava katika mughukuyu waunene. Ngede ayimana munda yadimutavi. Nko shungiri pamutavi umwe nko kungumukira Gingile naku mu tantera ashi, “Odino pano! Yiya ngoli! Vinka una kudighamena weyo?” Gingile kapi adi monine mpuka uye munda yashitondo, ene ngoli a huguvalire Ngede.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -194,7 +197,8 @@ Gingile couldn’t see any bees from under the tree, but he trusted Ngede.
 	<div class="btn-group switcher-group">
 		<a href="#text02" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text04" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton03" onclick="playpause('03')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio03" onended="resetbutton('03')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/03.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton03" onclick="playpause('03')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -207,7 +211,7 @@ Gingile couldn’t see any bees from under the tree, but he trusted Ngede.
 <div id="text04" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/04.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Gingle nko kutura lighonga lyendi palivhu munda yashitondo, a pongayiki tuhako natumushoni twakukukuta a vankede mundiro. Opo wahwamine mundiro utwere nawa, a turapo tutondo twakukukuta mposhi ghukwate mundiro. Shikuni shinya kwayuvikire mukutapa muti waghuyingi pakutwera. A vareke kuronda, kuno uye ana patende shitiki shina kutumuku muti namayegho.
+	Gingile nko kutura lighonga lyendi palivhu munda yashitondo, a pongayiki tuhako natumushoni twakukukuta a vankede mundiro. Opo wahwamine mundiro utwere nawa, a turapo tutondo twakukukuta mposhi ghukwate mundiro. Shikuni shinya kwayuvikire mukutapa muti waghuyingi pakutwera. A vareke kuronda, kuno uye ana patende shitiki shina kutumuku muti namayegho.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -222,7 +226,8 @@ He began climbing, holding the cool end of the smoking stick in his teeth.
 	<div class="btn-group switcher-group">
 		<a href="#text03" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text05" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton04" onclick="playpause('04')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio04" onended="resetbutton('04')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/04.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton04" onclick="playpause('04')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -235,7 +240,7 @@ He began climbing, holding the cool end of the smoking stick in his teeth.
 <div id="text05" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/05.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Na kadidishi a vareke kuyuva muyoyo wampuka. Darupuka tupu dangene kurupako- muutuo wado. Opo a katikire Gingle a yweke kanya katondo katutumukiro muti kurupako. Mpuka adi vareke kurupuka mo, dina garapa ntani dina keregenya. A di tuka mukondashi kapi daholire muti- ene ngoli kumeho yavyo da mu yuvitire tjutju Gingle paku mu bota!
+	Na kadidishi a vareke kuyuva muyoyo wampuka. Darupuka tupu dangene kurupako- muutuo wado. Opo a katikire Gingile a yweke kanya katondo katutumukiro muti kurupako. Mpuka adi vareke kurupuka mo, dina garapa ntani dina keregenya. A di tuka mukondashi kapi daholire muti- ene ngoli kumeho yavyo da mu yuvitire tjutju Gingile paku mu bota!
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -250,7 +255,8 @@ The bees came rushing out, angry and mean. They flew away because they didn’t 
 	<div class="btn-group switcher-group">
 		<a href="#text04" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text06" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton05" onclick="playpause('05')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio05" onended="resetbutton('05')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/05.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton05" onclick="playpause('05')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -263,7 +269,7 @@ The bees came rushing out, angry and mean. They flew away because they didn’t 
 <div id="text06" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/06.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Opo da rupukire, Gignle a ngeneke lighoko lyendi mushitunguru. A ghupu mo lighoko lyakuyura lyaushi, kuna kushonya ushi wamaghadi, ndya dadikenu. A di tura mu ncunu yandi nko kukukambeka, a vareke kudumpuka kushitondo.
+	Opo da rupukire, Gingile a ngeneke lighoko lyendi mushitunguru. A ghupu mo lighoko lyakuyura lyaushi, kuna kushonya ushi wamaghadi, ndya dadikenu. A di tura mu ncunu yandi nko kukukambeka, a vareke kudumpuka kushitondo.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -276,7 +282,8 @@ He put the comb carefully in the pouch he carried on his shoulder, and started t
 	<div class="btn-group switcher-group">
 		<a href="#text05" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text07" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton06" onclick="playpause('06')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio06" onended="resetbutton('06')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/06.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton06" onclick="playpause('06')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -289,7 +296,7 @@ He put the comb carefully in the pouch he carried on his shoulder, and started t
 <div id="text07" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/07.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Ngede kengire navintje vinya a rughanine Gingle. Kwa mu tatililire tupu a mu shushivereko ushi wampandu- kwa muneghedi waushi. Ngede a narauka kutunda tunda mutavi yenda mutavi, nakukokera pendi napalivu. Kuruku Gingle a ya tiki palivu munda yashitondo. Ngede a nyotama paliwe pepi namumati a tatere mfuto yendi.
+	Ngede kengire navintje vinya a rughanine Gingile. Kwa mu tatililire tupu a mu shushivereko ushi wampandu- kwa muneghedi waushi. Ngede a narauka kutunda tunda mutavi yenda mutavi, nakukokera pendi napalivu. Kuruku Gingile a ya tiki palivu munda yashitondo. Ngede a nyotama paliwe pepi namumati a tatere mfuto yendi.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -304,7 +311,8 @@ Ngede perched on a rock near the boy and waited for his reward.
 	<div class="btn-group switcher-group">
 		<a href="#text06" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text08" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton07" onclick="playpause('07')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio07" onended="resetbutton('07')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/07.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton07" onclick="playpause('07')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -317,7 +325,7 @@ Ngede perched on a rock near the boy and waited for his reward.
 <div id="text08" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/08.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Ene ngoli, Gingle a dimita mundiro, a damuna lighonga lyendi nko kayenda kumundi, nakushuva shidira. Ngede a yiyiri naugara, “VIC-torr! VIC-torrr!” Gingle a yimana, a tetuka nakukengurura shidira nko kushepa unene. “Una shana udhi ndi, una shana, muholi wande? Ha! Ene ngoli ame kurughana virughana navintje, kumwe nakuntjuma mpuka. Mukonda munke tukutaperera ushi nove?” Nko kayenda. Ngede a garapa! Kapi wakalire muteku wauwa unya kwendi! Ana hepa ku mu vyuta ruvoko.
+	Ene ngoli, Gingile a dimita mundiro, a damuna lighonga lyendi nko kayenda kumundi, nakushuva shidira. Ngede a yiyiri naugara, “VIC-torr! VIC-torrr!” Gingile a yimana, a tetuka nakukengurura shidira nko kushepa unene. “Una shana udhi ndi, una shana, muholi wande? Ha! Ene ngoli ame kurughana virughana navintje, kumwe nakuntjuma mpuka. Mukonda munke tukutaperera ushi nove?” Nko kayenda. Ngede a garapa! Kapi wakalire muteku wauwa unya kwendi! Ana hepa ku mu vyuta ruvoko.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -334,7 +342,8 @@ Ngede was furious! This was no way to treat him! But he would get his revenge.
 	<div class="btn-group switcher-group">
 		<a href="#text07" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text09" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton08" onclick="playpause('08')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio08" onended="resetbutton('08')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/08.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton08" onclick="playpause('08')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -347,7 +356,7 @@ Ngede was furious! This was no way to treat him! But he would get his revenge.
 <div id="text09" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/09.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Liyuva limwe muruku rwa vivike vyangandi Gingle a yuvu shivito shaushi sha Ngede. A vurukuka utovali waushi, nko kukwama shidira shinya nka. Muruku rwaku mu pititira Gingle kuntere yawiya, Ngede a yimana a pwiyumukeko mushitondo muugumbaghamo. “Ahh,” A ghayara Gingle. “Ushi mpoghuli una hepa kukara ngoli muno mushitondo.” Nko kuvankeda mundiro wangu-wangu, kumwe nakuvareka kuronda, ano katondo kamundito kana kutumuko muti ana kapandeka navayegho. Ngede a shungiri a mu kengere.
+	Liyuva limwe muruku rwa vivike vyangandi Gingile a yuvu shivito shaushi sha Ngede. A vurukuka utovali waushi, nko kukwama shidira shinya nka. Muruku rwaku mu pititira Gingile kuntere yawiya, Ngede a yimana a pwiyumukeko mushitondo muugumbaghamo. “Ahh,” A ghayara Gingile. “Ushi mpoghuli una hepa kukara ngoli muno mushitondo.” Nko kuvankeda mundiro wangu-wangu, kumwe nakuvareka kuronda, ano katondo kamundito kana kutumuko muti ana kapandeka navayegho. Ngede a shungiri a mu kengere.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -360,7 +369,8 @@ After leading Gingile along the edge of the forest, Ngede stopped to rest in a g
 	<div class="btn-group switcher-group">
 		<a href="#text08" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text10" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton09" onclick="playpause('09')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio09" onended="resetbutton('09')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/09.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton09" onclick="playpause('09')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -373,7 +383,7 @@ After leading Gingile along the edge of the forest, Ngede stopped to rest in a g
 <div id="text10" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/10.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Gingle a rondo, na kuteteka ngoli ashi morwa nka ana kupulira kuyuva mpuka. “Walye hushi ure una kara mushitondo,” a ghayara. A shenye shimpe pamutavi umweya. Mulivango lya kumona ushi, hawe twaka-twaka namajto ghalishimbu! Lishumbu lina garapa mukonda yakuluyakumuna paturo. Nko kuferera kadidi, nakuyashama lineghede mayegho ghalyo ghamanene ghamatwe.
+	Gingile a rondo, na kuteteka ngoli ashi morwa nka ana kupulira kuyuva mpuka. “Walye hushi ure una kara mushitondo,” a ghayara. A shenye shimpe pamutavi umweya. Mulivango lya kumona ushi, hawe twaka-twaka namajto ghalishimbu! Lishumbu lina garapa mukonda yakuluyakumuna paturo. Nko kuferera kadidi, nakuyashama lineghede mayegho ghalyo ghamanene ghamatwe.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -386,7 +396,8 @@ Leopard was very angry at having her sleep so rudely interrupted. She narrowed h
 	<div class="btn-group switcher-group">
 		<a href="#text09" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text11" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton10" onclick="playpause('10')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio10" onended="resetbutton('10')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/10.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton10" onclick="playpause('10')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -399,7 +410,7 @@ Leopard was very angry at having her sleep so rudely interrupted. She narrowed h
 <div id="text11" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/11.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Kumeho yakurenka ashi lishumbu livatukire Gingle, a kwangura kudumpuka. Mukukwangulita ngoweyo a potomoka kumutavi, nko kakudaya palivu nk kateturuka lighuru. A rambuka wangu-wangu. Lirago tupu ashi, Lishumbu kwa kalire shimpe kapu tuna lipu turo mukurenka ashi li mu tjide. Ngede, muneghedi waghushi, a vyitire ruvoko. Ano Gingle a kushongilire ko.
+	Kumeho yakurenka ashi lishumbu livatukire Gingile, a kwangura kudumpuka. Mukukwangulita ngoweyo a potomoka kumutavi, nko kakudaya palivu nk kateturuka lighuru. A rambuka wangu-wangu. Lirago tupu ashi, Lishumbu kwa kalire shimpe kapu tuna lipu turo mukurenka ashi li mu tjide. Ngede, muneghedi waghushi, a vyitire ruvoko. Ano Gingile a kushongilire ko.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -414,7 +425,8 @@ And Gingile learned his lesson.
 	<div class="btn-group switcher-group">
 		<a href="#text10" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#text12" class="btn btn-lg" title="Next page"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton11" onclick="playpause('11')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio11" onended="resetbutton('11')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/11.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton11" onclick="playpause('11')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
@@ -427,7 +439,7 @@ And Gingile learned his lesson.
 <div id="text12" class="columns">
 	<div class="column col-5 col-lg-12 col-md-12 col-sm-12"><img class="img-responsive" src="https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/12.jpg"></div>
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt def"><h3>
-	Makura, vana va Gingle opo va yuvire shitimwitira shino sha Ngede ava fumadeke ngoli shidira shinya. Ntjeneshi kuna kavanda ushi, kehe pano kava kamushuviirango ushi wauyingi naye muneghedi waushi.
+	Makura, vana va Gingile opo va yuvire shitimwitira shino sha Ngede ava fumadeke ngoli shidira shinya. Ntjeneshi kuna kavanda ushi, kehe pano kava kamushuviirango ushi wauyingi naye muneghedi waushi.
 	</h3></div>
 
 	<div class="column col-6 col-lg-11 col-md-12 col-sm-12 level4-txt l1"><h3>
@@ -438,7 +450,8 @@ And Gingile learned his lesson.
 	<div class="btn-group switcher-group">
 		<a href="#text11" class="btn btn-lg" title="Previous page"><i class="icon-arrow-up"></i></a>
 		<a href="#colophon" class="btn btn-lg" title="Story credits"><i class="icon-arrow-down"></i></a>
-		<button class="btn btn-lg disabled" id="playbutton12" onclick="playpause('12')" title="Play/pause"><i class="icon-volume-up"></i></button>
+		<audio id="audio12" onended="resetbutton('12')" src="https://globalstorybooks.net/media/audio/diu/0072/mp3/12.mp3"></audio>
+		<button class="btn btn-lg" id="playbutton12" onclick="playpause('12')" title="Play/pause"><i class="icon-volume-up"></i></button>
 	</div>
 	<div class="btn-group switcher-group">
 		<button onclick="switchlang('diu,en','en,diu')" class="btn btn-lg lang-primary" title="Switch between Rumanyo and English">en</button>
